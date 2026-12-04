@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">CloudDroid</string>
+    <string name="app_tagline">نظام أندرويد متكامل يعمل بالسحابة</string>
+    <string name="auth_title">مرحباً بك في CloudDroid</string>
+    <string name="auth_subtitle">مساحة عمل سحابية متكاملة لأندرويد: ملاحظاتك، مهامك، خزنتك السحابية، وحالة أجهزتك متزامنة لحظياً بأمان تام.</string>
+    <string name="auth_feature_sync">مزامنة فورية لحظية عبر السحابة</string>
+    <string name="auth_feature_security">حماية وعزل كامل لبيانات حسابك</string>
+    <string name="auth_feature_devices">مراقبة حية لحالة أجهزة أندرويد</string>
+    <string name="sign_in_google">تسجيل الدخول عبر Google</string>
+    <string name="signing_in">جاري الاتصال بالسحابة...</string>
+    <string name="sign_out">تسجيل الخروج</string>
+    <string name="nav_cloud">السحابة</string>
+    <string name="nav_notes">الملاحظات</string>
+    <string name="nav_tasks">المهام</string>
+    <string name="nav_vault">الخزنة والأجهزة</string>
+    <string name="cloud_connected">متصل بالسحابة • مزامنة فورية</string>
+    <string name="sync_device_now">مزامنة حالة هذا الجهاز الآن</string>
+    <string name="cancel">إلغاء</string>
+    <string name="save">حفظ</string>
+    <string name="delete">حذف</string>
+    <string name="retry">إعادة المحاولة</string>
+</resources>

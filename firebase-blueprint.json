@@ -1,0 +1,191 @@
+{
+  "entities": {
+    "CloudNote": {
+      "title": "CloudNote",
+      "description": "A user-owned cloud-synced note in CloudDroid.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Note title (1-120 characters)."
+        },
+        "content": {
+          "type": "string",
+          "description": "Note body text (0-4000 characters)."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["GENERAL", "SYSTEM", "WORK", "IDEA"],
+          "description": "Note category."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the note is pinned."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (client submits FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (client submits FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "title", "content", "category", "pinned", "createdAt", "updatedAt"]
+    },
+    "CloudTask": {
+      "title": "CloudTask",
+      "description": "A user-owned cloud-synced task item.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Task title (1-140 characters)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional task notes (0-1000 characters)."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH"],
+          "description": "Task priority level."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the task is completed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": ["userId", "title", "priority", "completed", "createdAt", "updatedAt"]
+    },
+    "VaultItem": {
+      "title": "VaultItem",
+      "description": "A user-owned cloud vault bookmark, snippet, or quick secret note.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "label": {
+          "type": "string",
+          "description": "Display label (1-100 characters)."
+        },
+        "value": {
+          "type": "string",
+          "description": "Stored value, URL, or snippet (1-2000 characters)."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["LINK", "SNIPPET", "NOTE"],
+          "description": "Vault entry type."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": ["userId", "label", "value", "kind", "createdAt", "updatedAt"]
+    },
+    "SyncedDevice": {
+      "title": "SyncedDevice",
+      "description": "Live Android device telemetry synced to the user's cloud account.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "deviceName": {
+          "type": "string",
+          "description": "Device manufacturer and model (1-100 characters)."
+        },
+        "androidVersion": {
+          "type": "string",
+          "description": "Android OS release version (1-40 characters)."
+        },
+        "batteryPercent": {
+          "type": "integer",
+          "description": "Battery percentage (0-100)."
+        },
+        "freeStorageMb": {
+          "type": "integer",
+          "description": "Available internal storage in MB (>= 0)."
+        },
+        "freeRamMb": {
+          "type": "integer",
+          "description": "Available system memory in MB (>= 0)."
+        },
+        "networkType": {
+          "type": "string",
+          "description": "Active network transport type (1-30 characters)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when device first registered."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when device last synced."
+        }
+      },
+      "required": [
+        "userId",
+        "deviceName",
+        "androidVersion",
+        "batteryPercent",
+        "freeStorageMb",
+        "freeRamMb",
+        "networkType",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/CloudNote" },
+      "description": "Per-user cloud-synced notes."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/CloudTask" },
+      "description": "Per-user cloud-synced tasks."
+    },
+    "/users/{userId}/vault/{itemId}": {
+      "schema": { "$ref": "#/entities/VaultItem" },
+      "description": "Per-user cloud vault items (links, snippets, quick notes)."
+    },
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/SyncedDevice" },
+      "description": "Per-user synced Android device telemetry records."
+    }
+  }
+}

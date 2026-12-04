@@ -1,0 +1,6 @@
+{
+  "name": "CloudDroid",
+  "description": "Cloud-powered Android workspace for real-time synced notes, tasks, quick vault items, and live cloud telemetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
